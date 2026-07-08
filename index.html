@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syeda Marzia Batool — IT Technologist & AI/ML Engineer</title>
+  <meta name="description" content="Information Technology undergraduate at G.C. University Faisalabad. Specializing in AI/ML, Flutter development, cybersecurity, and network infrastructure." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: { 900: '#0a0a0f', 800: '#111118', 700: '#1a1a24', 600: '#22222e' },
+            accent: { DEFAULT: '#3b82f6', light: '#60a5fa', dark: '#2563eb', muted: '#1e3a5f' },
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: #0a0a0f; color: #e2e8f0; font-family: 'Inter', system-ui, sans-serif; }
+
+    .bg-grid-subtle {
+      background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.03) 1px, transparent 0);
+      background-size: 32px 32px;
+    }
+
+    .reveal { opacity: 0; transform: translateY(16px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    .card {
+      background: #111118;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+    .card:hover {
+      border-color: rgba(59,130,246,0.2);
+      box-shadow: 0 0 0 1px rgba(59,130,246,0.05), 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; position: relative; }
+    .status-dot::after {
+      content: ''; position: absolute; inset: -2px; border-radius: 50%;
+      background: #22c55e; opacity: 0; animation: ping-status 2s cubic-bezier(0,0,0.2,1) infinite;
+    }
+    @keyframes ping-status { 75%, 100% { transform: scale(2.5); opacity: 0; } }
+
+    .prof-bar { height: 3px; border-radius: 2px; background: rgba(255,255,255,0.06); }
+    .prof-fill { height: 100%; border-radius: 2px; background: #3b82f6; transition: width 1s cubic-bezier(0.16,1,0.3,1); }
+
+    .nav-item { position: relative; }
+    .nav-item::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 1px;
+      background: #3b82f6; transform: scaleX(0); transition: transform 0.2s ease;
+    }
+    .nav-item:hover::after, .nav-item.active::after { transform: scaleX(1); }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500;
+      letter-spacing: 0.02em; line-height: 20px;
+    }
+    .tag-blue { background: rgba(59,130,246,0.1); color: #60a5fa; }
+    .tag-green { background: rgba(34,197,94,0.1); color: #4ade80; }
+    .tag-red { background: rgba(239,68,68,0.1); color: #f87171; }
+    .tag-purple { background: rgba(168,85,247,0.1); color: #c084fc; }
+    .tag-amber { background: rgba(245,158,11,0.1); color: #fbbf24; }
+    .tag-teal { background: rgba(20,184,166,0.1); color: #2dd4bf; }
+    .tag-pink { background: rgba(236,72,153,0.1); color: #f472b6; }
+    .tag-neutral { background: rgba(255,255,255,0.06); color: #94a3b8; }
+
+    .btn-primary {
+      background: #3b82f6; color: #fff; font-weight: 500; font-size: 13px;
+      padding: 8px 20px; border-radius: 8px; border: none; cursor: pointer;
+      transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary:hover { background: #2563eb; }
+
+    .btn-secondary {
+      background: transparent; color: #94a3b8; font-weight: 500; font-size: 13px;
+      padding: 8px 20px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);
+      cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-secondary:hover { color: #fff; border-color: rgba(255,255,255,0.2); }
+
+    .timeline-line { position: absolute; left: 15px; top: 32px; bottom: 0; width: 1px; background: rgba(255,255,255,0.06); }
+    .timeline-dot {
+      width: 10px; height: 10px; border-radius: 50%; border: 2px solid #3b82f6;
+      background: #0a0a0f; position: relative; z-index: 1; flex-shrink: 0;
+    }
+
+    .section-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #3b82f6; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .section-label::before { content: ''; width: 16px; height: 1px; background: #3b82f6; }
+
+    .gpa-ring {
+      width: 72px; height: 72px; border-radius: 50%; position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gpa-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+    .gpa-ring circle { fill: none; stroke-width: 3; }
+    .gpa-ring .ring-bg { stroke: rgba(255,255,255,0.06); }
+    .gpa-ring .ring-fill { stroke-linecap: round; transition: stroke-dashoffset 1.5s cubic-bezier(0.16,1,0.3,1); }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0a0a0f; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+    .competency-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  </style>
+</head>
+<body class="bg-grid-subtle">
+
+  <!-- ═══════════════ NAVIGATION ═══════════════ -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-surface-900/80 backdrop-blur-xl border-b border-white/[0.04]">
+    <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-md bg-accent/10 border border-accent/20 flex items-center justify-center">
+          <span class="text-accent text-xs font-bold">M</span>
+        </div>
+        <span class="text-sm font-semibold text-white tracking-tight">Syeda Marzia Batool</span>
+      </a>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="#about" class="nav-item text-[13px] text-slate-400 hover:text-white transition-colors pb-0.5">About</a>
+        <a href="#education" class="nav-item text-[13px] text-slate-400 hover:text-white transition-colors pb-0.5">Education</a>
+        <a href="#skills" class="nav-item text-[13px] text-slate-400 hover:text-white transition-colors pb-0.5">Skills</a>
+        <a href="#projects" class="nav-item text-[13px] text-slate-400 hover:text-white transition-colors pb-0.5">Projects</a>
+        <a href="#contact" class="nav-item text-[13px] text-slate-400 hover:text-white transition-colors pb-0.5">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/marziajafferi" target="_blank" class="text-slate-500 hover:text-white transition-colors">
+          <span class="iconify text-lg" data-icon="mdi:github"></span>
+        </a>
+        <a href="https://linkedin.com/in/marziajafferi" target="_blank" class="text-slate-500 hover:text-white transition-colors">
+          <span class="iconify text-lg" data-icon="mdi:linkedin"></span>
+        </a>
+        <a href="#contact" class="btn-primary hidden sm:inline-flex">
+          <span class="iconify text-sm" data-icon="mdi:email-outline"></span>
+          Contact
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Bottom Nav -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface-900/90 backdrop-blur-xl border-t border-white/[0.04]">
+    <div class="flex items-center justify-around py-2">
+      <a href="#about" class="flex flex-col items-center gap-0.5 text-slate-500 hover:text-white transition-colors py-1 px-3">
+        <span class="iconify text-base" data-icon="mdi:account-outline"></span>
+        <span class="text-[9px]">About</span>
+      </a>
+      <a href="#education" class="flex flex-col items-center gap-0.5 text-slate-500 hover:text-white transition-colors py-1 px-3">
+        <span class="iconify text-base" data-icon="mdi:school-outline"></span>
+        <span class="text-[9px]">Education</span>
+      </a>
+      <a href="#skills" class="flex flex-col items-center gap-0.5 text-slate-500 hover:text-white transition-colors py-1 px-3">
+        <span class="iconify text-base" data-icon="mdi:code-tags"></span>
+        <span class="text-[9px]">Skills</span>
+      </a>
+      <a href="#projects" class="flex flex-col items-center gap-0.5 text-slate-500 hover:text-white transition-colors py-1 px-3">
+        <span class="iconify text-base" data-icon="mdi:folder-outline"></span>
+        <span class="text-[9px]">Projects</span>
+      </a>
+      <a href="#contact" class="flex flex-col items-center gap-0.5 text-slate-500 hover:text-white transition-colors py-1 px-3">
+        <span class="iconify text-base" data-icon="mdi:email-outline"></span>
+        <span class="text-[9px]">Contact</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section id="hero" class="pt-28 pb-20 md:pt-36 md:pb-28">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-3xl">
+        <!-- Status -->
+        <div class="reveal flex items-center gap-2.5 mb-6">
+          <div class="relative status-dot"></div>
+          <span class="text-xs font-medium text-green-400">Open to opportunities</span>
+        </div>
+
+        <!-- Name -->
+        <h1 class="reveal text-4xl md:text-5xl lg:text-[56px] font-semibold tracking-tight leading-[1.1] text-white mb-3" style="transition-delay:80ms">
+          Syeda Marzia Batool
+        </h1>
+
+        <!-- Title -->
+        <p class="reveal text-lg md:text-xl text-accent font-medium mb-6" style="transition-delay:120ms">
+          IT Technologist · Flutter Developer · AI & Networking Enthusiast
+        </p>
+
+        <!-- Summary -->
+        <p class="reveal text-base text-slate-400 leading-relaxed max-w-2xl mb-8 font-light" style="transition-delay:160ms">
+          Information Technology undergraduate at <span class="text-white font-medium">G.C. University, Faisalabad</span> bridging the gap between innovative software engineering, artificial intelligence, and robust network infrastructure. Building end-to-end, user-focused digital solutions that solve real-world problems.
+        </p>
+
+        <!-- Quick stats -->
+        <div class="reveal flex flex-wrap items-center gap-5 mb-10" style="transition-delay:240ms">
+          <div class="flex items-center gap-2">
+            <span class="iconify text-accent text-base" data-icon="mdi:school-outline"></span>
+            <span class="text-sm text-slate-300">CGPA <span class="font-semibold text-white">3.60</span></span>
+          </div>
+          <div class="w-px h-4 bg-white/10"></div>
+          <div class="flex items-center gap-2">
+            <span class="iconify text-green-400 text-base" data-icon="mdi:trending-up"></span>
+            <span class="text-sm text-slate-300">Current GPA <span class="font-semibold text-green-400">3.85</span></span>
+          </div>
+          <div class="w-px h-4 bg-white/10"></div>
+          <div class="flex items-center gap-2">
+            <span class="iconify text-accent text-base" data-icon="mdi:folder-outline"></span>
+            <span class="text-sm text-slate-300"><span class="font-semibold text-white">11</span> Projects</span>
+          </div>
+          <div class="w-px h-4 bg-white/10"></div>
+          <div class="flex items-center gap-2">
+            <span class="iconify text-accent text-base" data-icon="mdi:code-tags"></span>
+            <span class="text-sm text-slate-300"><span class="font-semibold text-white">6</span> Domains</span>
+          </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="reveal flex flex-wrap items-center gap-3" style="transition-delay:320ms">
+          <a href="#projects" class="btn-primary">
+            View Projects
+            <span class="iconify text-sm" data-icon="mdi:arrow-right"></span>
+          </a>
+          <a href="#education" class="btn-secondary">
+            Education
+          </a>
+          <a href="https://github.com/marziajafferi" target="_blank" class="btn-secondary">
+            <span class="iconify text-sm" data-icon="mdi:github"></span>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ ABOUT ═══════════════ -->
+  <section id="about" class="py-16 md:py-24 border-t border-white/[0.04]">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal section-label mb-8">About</div>
+      <div class="grid lg:grid-cols-5 gap-12 lg:gap-16">
+        <!-- Main content -->
+        <div class="lg:col-span-3">
+          <p class="reveal text-base text-slate-300 leading-relaxed mb-5">
+            I am an <span class="text-white font-medium">Information Technology undergraduate</span> at G.C. University, Faisalabad, passionate about bridging the gap between innovative software engineering, artificial intelligence, and robust network infrastructure. With a strong foundation in modern app development and data-driven systems, I specialize in building end-to-end, user-focused digital solutions that solve real-world problems.
+          </p>
+          <p class="reveal text-base text-slate-400 leading-relaxed mb-5" style="transition-delay:80ms">
+            My technical versatility spans <span class="text-slate-200">mobile application development using Flutter and Dart</span>, practical <span class="text-slate-200">Artificial Intelligence and Machine Learning implementations</span>, and <span class="text-slate-200">full-stack system administration</span>. From designing intuitive UI/UX prototypes in Figma to deploying complex Retrieval-Augmented Generation (RAG) AI assistants and configuring enterprise network simulations, I thrive at the intersection of creative design and deep technical problem-solving.
+          </p>
+          <p class="reveal text-base text-slate-400 leading-relaxed" style="transition-delay:160ms">
+            I am dedicated to continuous learning, open-source contribution, and applying strong cybersecurity and database architecture practices to every project I build.
+          </p>
+        </div>
+        <!-- Info grid -->
+        <div class="lg:col-span-2">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="reveal card p-4">
+              <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Primary Focus</div>
+              <div class="text-sm text-white font-medium">AI / Machine Learning</div>
+            </div>
+            <div class="reveal card p-4" style="transition-delay:40ms">
+              <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">University</div>
+              <div class="text-sm text-white font-medium">G.C.U. Faisalabad</div>
+            </div>
+            <div class="reveal card p-4" style="transition-delay:80ms">
+              <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">CGPA</div>
+              <div class="text-sm text-white font-medium">3.60 <span class="text-green-400 text-xs">/ 4.0</span></div>
+            </div>
+            <div class="reveal card p-4" style="transition-delay:120ms">
+              <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Current GPA</div>
+              <div class="text-sm text-green-400 font-medium">3.85 <span class="text-green-400/60 text-xs">↑</span></div>
+            </div>
+            <div class="reveal card p-4" style="transition-delay:160ms">
+              <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Mobile Dev</div>
+              <div class="text-sm text-white font-medium">Flutter & Dart</div>
+            </div>
+            <div class="reveal card p-4" style="transition-delay:200ms">
+              <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Design</div>
+              <div class="text-sm text-white font-medium">Figma Prototyping</div>
+            </div>
+            <div class="reveal card p-4" style="transition-delay:240ms">
+              <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Database</div>
+              <div class="text-sm text-white font-medium">Oracle, MySQL</div>
+            </div>
+            <div class="reveal card p-4" style="transition-delay:280ms">
+              <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Availability</div>
+              <div class="text-sm text-green-400 font-medium">Open to work</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ EDUCATION ═══════════════ -->
+  <section id="education" class="py-16 md:py-24 border-t border-white/[0.04]">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal section-label mb-8">Education</div>
+
+      <div class="reveal card p-6 md:p-8">
+        <div class="flex flex-col lg:flex-row gap-8 lg:gap-12">
+          <!-- Left: University Info -->
+          <div class="flex-1">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/15 flex items-center justify-center shrink-0">
+                <span class="iconify text-accent text-2xl" data-icon="mdi:school-outline"></span>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-white">G.C. University, Faisalabad</h3>
+                <p class="text-sm text-accent font-medium">Bachelor of Information Technology</p>
+                <p class="text-xs text-slate-500 mt-1">Undergraduate · In Progress</p>
+              </div>
+            </div>
+
+            <p class="text-sm text-slate-400 leading-relaxed mb-4">
+              Pursuing a comprehensive IT curriculum covering software engineering, database systems, networking infrastructure, artificial intelligence, and cybersecurity. Actively applying academic knowledge through hands-on projects in AI/ML, Flutter development, and enterprise network simulation.
+            </p>
+
+            <!-- Key Coursework -->
+            <div class="mb-5">
+              <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-2.5">Key Coursework</div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="tag tag-neutral">Artificial Intelligence</span>
+                <span class="tag tag-neutral">Machine Learning</span>
+                <span class="tag tag-neutral">Database Systems</span>
+                <span class="tag tag-neutral">Computer Networks</span>
+                <span class="tag tag-neutral">Information Security</span>
+                <span class="tag tag-neutral">Software Engineering</span>
+                <span class="tag tag-neutral">Data Structures & Algorithms</span>
+                <span class="tag tag-neutral">Operating Systems</span>
+                <span class="tag tag-neutral">Web Technologies</span>
+              </div>
+            </div>
+
+            <!-- Achievements -->
+            <div>
+              <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-2.5">Achievements</div>
+              <div class="space-y-2">
+                <div class="flex items-center gap-2">
+                  <span class="iconify text-green-400 text-sm" data-icon="mdi:trending-up"></span>
+                  <span class="text-sm text-slate-300">Consistent upward GPA trajectory — current semester at <span class="text-green-400 font-semibold">3.85</span></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="iconify text-accent text-sm" data-icon="mdi:code-tags"></span>
+                  <span class="text-sm text-slate-300">11+ technical projects spanning 6 domains</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="iconify text-purple-400 text-sm" data-icon="mdi:open-source-initiative"></span>
+                  <span class="text-sm text-slate-300">Active open-source contributor on GitHub</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: GPA Visual -->
+          <div class="lg:w-64 shrink-0">
+            <div class="grid grid-cols-2 gap-4">
+              <!-- Cumulative GPA Ring -->
+              <div class="flex flex-col items-center">
+                <div class="gpa-ring mb-3" data-gpa="3.60" data-max="4.0">
+                  <svg viewBox="0 0 72 72">
+                    <circle class="ring-bg" cx="36" cy="36" r="30" />
+                    <circle class="ring-fill" cx="36" cy="36" r="30" stroke="#3b82f6"
+                      stroke-dasharray="188.5" stroke-dashoffset="188.5" />
+                  </svg>
+                  <span class="text-lg font-bold text-white relative z-10">3.60</span>
+                </div>
+                <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider text-center">Cumulative<br/>CGPA</span>
+              </div>
+
+              <!-- Current Semester GPA Ring -->
+              <div class="flex flex-col items-center">
+                <div class="gpa-ring mb-3" data-gpa="3.85" data-max="4.0">
+                  <svg viewBox="0 0 72 72">
+                    <circle class="ring-bg" cx="36" cy="36" r="30" />
+                    <circle class="ring-fill" cx="36" cy="36" r="30" stroke="#22c55e"
+                      stroke-dasharray="188.5" stroke-dashoffset="188.5" />
+                  </svg>
+                  <span class="text-lg font-bold text-green-400 relative z-10">3.85</span>
+                </div>
+                <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider text-center">Current<br/>Semester</span>
+              </div>
+            </div>
+
+            <!-- Scale Reference -->
+            <div class="mt-6 p-3 rounded-lg bg-white/[0.02] border border-white/[0.04]">
+              <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-2">GPA Scale</div>
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-green-400"></div>
+                    <span class="text-xs text-slate-400">3.85 (Current)</span>
+                  </div>
+                  <span class="text-xs text-green-400 font-medium">96.3%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-accent"></div>
+                    <span class="text-xs text-slate-400">3.60 (Cumulative)</span>
+                  </div>
+                  <span class="text-xs text-accent font-medium">90.0%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-slate-600"></div>
+                    <span class="text-xs text-slate-500">4.0 (Maximum)</span>
+                  </div>
+                  <span class="text-xs text-slate-500">100%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SKILLS ═══════════════ -->
+  <section id="skills" class="py-16 md:py-24 border-t border-white/[0.04]">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal section-label mb-4">Core Competencies & Technical Stack</div>
+      <p class="reveal text-sm text-slate-500 mb-10 max-w-xl">Six domains of expertise, ranked by proficiency. Primary focus: AI/ML systems and mobile development.</p>
+
+      <!-- Primary: AI/ML -->
+      <div class="reveal mb-6">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-accent/10 border border-accent/15 flex items-center justify-center">
+            <span class="iconify text-accent text-base" data-icon="mdi:brain"></span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-semibold text-white">Artificial Intelligence & Machine Learning</h3>
+              <span class="tag tag-blue text-[9px]">PRIMARY</span>
+            </div>
+            <p class="text-xs text-slate-500">Practical ML models, predictive analytics, RAG systems, recommendation engines, automated detection tools</p>
+          </div>
+        </div>
+        <div class="card p-5">
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="tag tag-blue">Scikit-learn</span>
+            <span class="tag tag-blue">TensorFlow</span>
+            <span class="tag tag-blue">PyTorch</span>
+            <span class="tag tag-blue">NLP</span>
+            <span class="tag tag-blue">Deep Learning</span>
+            <span class="tag tag-blue">Computer Vision</span>
+            <span class="tag tag-blue">Predictive Modeling</span>
+            <span class="tag tag-blue">Recommender Systems</span>
+            <span class="tag tag-blue">RAG Systems</span>
+            <span class="tag tag-blue">Pandas</span>
+            <span class="tag tag-blue">NumPy</span>
+            <span class="tag tag-blue">Streamlit</span>
+            <span class="tag tag-blue">Feature Engineering</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider w-16">Expert</span>
+            <div class="prof-bar flex-1"><div class="prof-fill" data-width="95"></div></div>
+            <span class="text-xs text-accent font-medium">95%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary skills in grid -->
+      <div class="grid md:grid-cols-2 gap-4">
+
+        <!-- Mobile & Frontend Development -->
+        <div class="reveal card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="iconify text-sky-400 text-base" data-icon="mdi:cellphone"></span>
+              <h3 class="text-sm font-semibold text-white">Mobile & Frontend Development</h3>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">Cross-platform app development with Flutter & Dart, state management, custom UI/UX implementation, dashboard systems</p>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="tag tag-amber">Flutter</span>
+            <span class="tag tag-amber">Dart</span>
+            <span class="tag tag-amber">State Management</span>
+            <span class="tag tag-amber">Responsive UI</span>
+            <span class="tag tag-amber">Dashboards</span>
+            <span class="tag tag-amber">TypeScript</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider w-16">Advanced</span>
+            <div class="prof-bar flex-1"><div class="prof-fill" style="background:#0ea5e9" data-width="88"></div></div>
+            <span class="text-xs text-sky-400 font-medium">88%</span>
+          </div>
+        </div>
+
+        <!-- Python & Data Science -->
+        <div class="reveal card p-5" style="transition-delay:40ms">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="iconify text-yellow-400 text-base" data-icon="mdi:language-python"></span>
+              <h3 class="text-sm font-semibold text-white">Python & Data Science</h3>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">Primary language for all AI/ML and data projects — from scripting to production-grade applications</p>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="tag tag-amber">Flask</span>
+            <span class="tag tag-amber">FastAPI</span>
+            <span class="tag tag-amber">Data Science</span>
+            <span class="tag tag-amber">Automation</span>
+            <span class="tag tag-amber">Scripting</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider w-16">Expert</span>
+            <div class="prof-bar flex-1"><div class="prof-fill" style="background:#eab308" data-width="92"></div></div>
+            <span class="text-xs text-yellow-400 font-medium">92%</span>
+          </div>
+        </div>
+
+        <!-- Cybersecurity -->
+        <div class="reveal card p-5" style="transition-delay:80ms">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="iconify text-red-400 text-base" data-icon="mdi:shield-lock-outline"></span>
+              <h3 class="text-sm font-semibold text-white">Cybersecurity Fundamentals</h3>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">Vulnerability testing, port scanning (Nmap), defensive countermeasures, secure environment testing</p>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="tag tag-red">Threat Analysis</span>
+            <span class="tag tag-red">Nmap</span>
+            <span class="tag tag-red">Log Forensics</span>
+            <span class="tag tag-red">IDS/IPS</span>
+            <span class="tag tag-red">ACLs</span>
+            <span class="tag tag-red">Firewalls</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider w-16">Advanced</span>
+            <div class="prof-bar flex-1"><div class="prof-fill" style="background:#ef4444" data-width="85"></div></div>
+            <span class="text-xs text-red-400 font-medium">85%</span>
+          </div>
+        </div>
+
+        <!-- Networking & Systems -->
+        <div class="reveal card p-5" style="transition-delay:120ms">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="iconify text-purple-400 text-base" data-icon="mdi:lan"></span>
+              <h3 class="text-sm font-semibold text-white">Networking & Systems</h3>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">Network design, routing & switching, VLANs, RIP protocols, Software-Defined Networking (SDN) via Cisco Packet Tracer</p>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="tag tag-purple">Cisco</span>
+            <span class="tag tag-purple">Packet Tracer</span>
+            <span class="tag tag-purple">OSPF/RIP</span>
+            <span class="tag tag-purple">VLAN</span>
+            <span class="tag tag-purple">SDN</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider w-16">Advanced</span>
+            <div class="prof-bar flex-1"><div class="prof-fill" style="background:#a855f7" data-width="82"></div></div>
+            <span class="text-xs text-purple-400 font-medium">82%</span>
+          </div>
+        </div>
+
+        <!-- UI/UX Design -->
+        <div class="reveal card p-5" style="transition-delay:160ms">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="iconify text-pink-400 text-base" data-icon="mdi:palette-outline"></span>
+              <h3 class="text-sm font-semibold text-white">UI/UX Design</h3>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">Wireframing, interactive prototyping, and design systems using Figma</p>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="tag tag-pink">Figma</span>
+            <span class="tag tag-pink">Wireframing</span>
+            <span class="tag tag-pink">Prototyping</span>
+            <span class="tag tag-pink">Design Systems</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider w-16">Proficient</span>
+            <div class="prof-bar flex-1"><div class="prof-fill" style="background:#ec4899" data-width="75"></div></div>
+            <span class="text-xs text-pink-400 font-medium">75%</span>
+          </div>
+        </div>
+
+        <!-- Database Administration -->
+        <div class="reveal card p-5" style="transition-delay:200ms">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="iconify text-teal-400 text-base" data-icon="mdi:database-outline"></span>
+              <h3 class="text-sm font-semibold text-white">Database Administration</h3>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">Oracle (11g/21c), MySQL, Microsoft Access, relational schema design, complex query optimization</p>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="tag tag-teal">Oracle 11g/21c</span>
+            <span class="tag tag-teal">MySQL</span>
+            <span class="tag tag-teal">MS Access</span>
+            <span class="tag tag-teal">Schema Design</span>
+            <span class="tag tag-teal">Query Optimization</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider w-16">Proficient</span>
+            <div class="prof-bar flex-1"><div class="prof-fill" style="background:#14b8a6" data-width="78"></div></div>
+            <span class="text-xs text-teal-400 font-medium">78%</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PROJECTS ═══════════════ -->
+  <section id="projects" class="py-16 md:py-24 border-t border-white/[0.04]">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal section-label mb-4">Projects</div>
+      <p class="reveal text-sm text-slate-500 mb-8 max-w-xl">Production deployments and open-source work. Streamlit apps may take 30–60 seconds to wake on first visit.</p>
+
+      <!-- Filter -->
+      <div class="reveal flex flex-wrap gap-2 mb-8">
+        <button class="filter-btn active text-xs font-medium px-3 py-1.5 rounded-md bg-accent/10 text-accent border border-accent/15 transition-all" data-filter="all">All</button>
+        <button class="filter-btn text-xs font-medium px-3 py-1.5 rounded-md border border-white/[0.06] text-slate-500 hover:text-white hover:border-white/10 transition-all" data-filter="ai">AI/ML</button>
+        <button class="filter-btn text-xs font-medium px-3 py-1.5 rounded-md border border-white/[0.06] text-slate-500 hover:text-white hover:border-white/10 transition-all" data-filter="security">Security</button>
+        <button class="filter-btn text-xs font-medium px-3 py-1.5 rounded-md border border-white/[0.06] text-slate-500 hover:text-white hover:border-white/10 transition-all" data-filter="network">Network</button>
+        <button class="filter-btn text-xs font-medium px-3 py-1.5 rounded-md border border-white/[0.06] text-slate-500 hover:text-white hover:border-white/10 transition-all" data-filter="web">Web/App</button>
+      </div>
+
+      <!-- Project List -->
+      <div class="space-y-3" id="projects-list">
+
+        <!-- Network Churn Predictor -->
+        <div class="reveal project-item card p-5 group" data-category="ai network">
+          <div class="flex flex-col md:flex-row md:items-start gap-4">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-sm font-semibold text-white group-hover:text-accent transition-colors">Network Churn Predictor</h3>
+                <span class="tag tag-blue">AI/ML</span>
+                <span class="tag tag-purple">Network</span>
+                <span class="tag tag-green"><span class="w-1.5 h-1.5 rounded-full bg-green-400 inline-block"></span> Streamlit Live</span>
+              </div>
+              <p class="text-sm text-slate-400 leading-relaxed mb-3">ML pipeline for predicting telecom subscriber churn using behavioral analytics and usage patterns. Interactive Streamlit dashboard for model exploration and data-driven retention strategies.</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="tag tag-neutral">Python</span><span class="tag tag-neutral">Streamlit</span><span class="tag tag-neutral">Scikit-learn</span><span class="tag tag-neutral">Predictive Analytics</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="https://networkchurnpredictor-78nawjba2kxx3yabcbyzzs.streamlit.app/" target="_blank" class="btn-primary text-xs py-1.5 px-3"><span class="iconify text-xs" data-icon="mdi:open-in-new"></span> Live Demo</a>
+              <a href="https://github.com/marziajafferi/network_churn_predictor" target="_blank" class="btn-secondary text-xs py-1.5 px-3"><span class="iconify text-xs" data-icon="mdi:github"></span> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cyber Log Analyzer -->
+        <div class="reveal project-item card p-5 group" data-category="security" style="transition-delay:40ms">
+          <div class="flex flex-col md:flex-row md:items-start gap-4">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-sm font-semibold text-white group-hover:text-accent transition-colors">Cyber Log Analyzer</h3>
+                <span class="tag tag-red">Security</span>
+                <span class="tag tag-green"><span class="w-1.5 h-1.5 rounded-full bg-green-400 inline-block"></span> Streamlit Live</span>
+                <span class="tag tag-neutral">1 commit Jul 5</span>
+              </div>
+              <p class="text-sm text-slate-400 leading-relaxed mb-3">Security log parsing and analysis tool with automated suspicious pattern detection. Identifies anomaly signatures in system and network logs for threat hunting and incident response.</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="tag tag-neutral">Python</span><span class="tag tag-neutral">Streamlit</span><span class="tag tag-neutral">Log Forensics</span><span class="tag tag-neutral">Threat Hunting</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="https://cyberloganalyzer-bh2422zztizzfe33ywhmus.streamlit.app/" target="_blank" class="btn-primary text-xs py-1.5 px-3"><span class="iconify text-xs" data-icon="mdi:open-in-new"></span> Live Demo</a>
+              <a href="https://github.com/marziajafferi/cyber_log_analyzer" target="_blank" class="btn-secondary text-xs py-1.5 px-3"><span class="iconify text-xs" data-icon="mdi:github"></span> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fraud Detector -->
+        <div class="reveal project-item card p-5 group" data-category="ai" style="transition-delay:80ms">
+          <div class="flex flex-col md:flex-row md:items-start gap-4">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-sm font-semibold text-white group-hover:text-accent transition-colors">Fraud Detector</h3>
+                <span class="tag tag-blue">AI/ML</span>
+              </div>
+              <p class="text-sm text-slate-400 leading-relaxed mb-3">Real-time fraud detection using supervised learning to classify suspicious financial transactions. Multiple model comparison with feature importance analysis for explainability.</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="tag tag-neutral">Python</span><span class="tag tag-neutral">Scikit-learn</span><span class="tag tag-neutral">Classification</span><span class="tag tag-neutral">Anomaly Detection</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="https://github.com/marziajafferi/fraud_detector_project" target="_blank" class="btn-secondary text-xs py-1.5 px-3"><span class="iconify text-xs" data-icon="mdi:github"></span> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cybersecurity AI -->
+        <div class="reveal project-item card p-5 group" data-category="ai security" style="transition-delay:120ms">
+          <div class="flex flex-col md:flex-row md:items-start gap-4">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-sm font-semibold text-white group-hover:text-accent transition-colors">Cybersecurity AI</h3>
+                <span class="tag tag-blue">AI/ML</span><span class="tag tag-red">Security</span>
+              </div>
+              <p class="text-sm text-slate-400 leading-relaxed mb-3">AI-powered security system combining deep learning with threat intelligence for autonomous incident detection and response. Bridges ML and cybersecurity for intelligent defense.</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="tag tag-neutral">Python</span><span class="tag tag-neutral">Deep Learning</span><span class="tag tag-neutral">IDS</span><span class="tag tag-neutral">Threat Intelligence</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="https://github.com/marziajafferi/cybersecurity_ai" target="_blank" class="btn-secondary text-xs py-1.5 px-3"><span class="iconify text-xs" data-icon="mdi:github"></span> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Movie Recommender -->
+        <div class="reveal project-item card p-5 group" data-category="ai" style="transition-delay:160ms">
+          <div class="flex flex-col md:flex-row md:items-start gap-4">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-sm font-semibold text-white group-hover:text-accent transition-colors">AI Movie Recommender</h3>
+                <span class="tag tag-blue">AI/ML</span>
+              </div>
+              <p class="text-sm text-slate-400 leading-relaxed mb-3">Hybrid recommendation engine combining content-based and collaborative filtering. Uses NLP for feature extraction from movie metadata and user behavior pattern analysis.</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="tag tag-neutral">Python</span><span class="tag tag-neutral">NLP</span><span class="tag tag-neutral">Recommender Systems</span><span class="tag tag-neutral">Cosine Similarity</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="https://github.com/marziajafferi/ai_movie_recommender" target="_blank" class="btn-secondary text-xs py-1.5 px-3"><span class="iconify text-xs" data-icon="mdi:github"></span> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Performance Predictor -->
+        <div class="reveal project-item card p-5 group" data-category="ai" style="transition-delay:200ms">
+          <div class="flex flex-col md:flex-row md:items-start gap-4">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-sm font-semibold text-white group-hover:text-accent transition-colors">Student Performance Predictor</h3>
+                <span class="tag tag-blue">AI/ML</span>
+              </div>
+              <p class="text-sm text-slate-400 leading-relaxed mb-3">Predictive regression model analyzing student demographic and behavioral data to forecast academic outcomes. Designed for early intervention and personalized learning pathways.</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="tag tag-neutral">Python</span><span class="tag tag-neutral">Regression</span><span class="tag tag-neutral">Pandas</span><span class="tag tag-neutral">Feature Engineering</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="https://github.com/marziajafferi/student_performance_predictor" target="_blank" class="btn-secondary text-xs py-1.5 px-3"><span class="iconify text-xs" data-icon="mdi:github"></span> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cyber Threat Dashboard -->
+        <div class="reveal project-item card p-5 group" data-category="security" style="transition-delay:240ms">
+          <div class="flex flex-col md:flex-row md:items-start gap-4">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-sm font-semibold text-white group-hover:text-accent transition-colors">Cyber Threat Dashboard</h3>
+                <span class="tag tag-red">Security</span>
+                <span class="tag tag-neutral">3 commits this week</span>
+              </div>
+              <p class="text-sm text-slate-400 leading-relaxed mb-3">Real-time threat monitoring dashboard with interactive visualizations for attack vector analysis, alert management, and security posture assessment. Most actively maintained project.</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="tag tag-neutral">Python</span><span class="tag tag-neutral">Dashboard</span><span class="tag tag-neutral">Data Visualization</span><span class="tag tag-neutral">Threat Intel</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="https://github.com/marziajafferi/cyber-threat-dashboard" target="_blank" class="btn-secondary text-xs py-1.5 px-3"><span class="iconify text-xs" data-icon="mdi:github"></span> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enterprise Network Topologies -->
+        <div class="reveal project-item card p-5 group" data-category="network" style="transition-delay:280ms">
+          <div class="flex flex-col md:flex-row md:items-start gap-4">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-sm font-semibold text-white group-hover:text-accent transition-colors">Enterprise Network Topologies</h3>
+                <span class="tag tag-purple">Network</span>
+                <span class="tag tag-neutral">1 commit Jul 5</span>
+              </div>
+              <p class="text-sm text-slate-400 leading-relaxed mb-3">Multi-site enterprise architecture with VLAN segmentation, inter-VLAN routing, OSPF configuration, and redundant path design. Full Cisco Packet Tracer implementation with documentation.</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="tag tag-neutral">Cisco</span><span class="tag tag-neutral">OSPF</span><span class="tag tag-neutral">VLAN</span><span class="tag tag-neutral">Packet Tracer</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="https://github.com/marziajafferi/Enterprise_Network_Topologies" target="_blank" class="btn-secondary text-xs py-1.5 px-3"><span class="iconify text-xs" data-icon="mdi:github"></span> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Network Topology Security -->
+        <div class="reveal project-item card p-5 group" data-category="network security" style="transition-delay:320ms">
+          <div class="flex flex-col md:flex-row md:items-start gap-4">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-sm font-semibold text-white group-hover:text-accent transition-colors">Network Topology Security</h3>
+                <span class="tag tag-purple">Network</span><span class="tag tag-red">Security</span>
+                <span class="tag tag-neutral">2 commits Jul 5</span>
+              </div>
+              <p class="text-sm text-slate-400 leading-relaxed mb-3">Defense-in-depth network security with firewall rules, ACL configurations, and segmented DMZ architecture. Demonstrates layered security for enterprise environments.</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="tag tag-neutral">Cisco</span><span class="tag tag-neutral">ACL</span><span class="tag tag-neutral">Firewall</span><span class="tag tag-neutral">DMZ</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="https://github.com/marziajafferi/Network_Topology_Security.pkt" target="_blank" class="btn-secondary text-xs py-1.5 px-3"><span class="iconify text-xs" data-icon="mdi:github"></span> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Application -->
+        <div class="reveal project-item card p-5 group" data-category="web" style="transition-delay:360ms">
+          <div class="flex flex-col md:flex-row md:items-start gap-4">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-sm font-semibold text-white group-hover:text-accent transition-colors">Quiz Application</h3>
+                <span class="tag tag-amber">Web/App</span>
+                <span class="tag tag-green"><span class="w-1.5 h-1.5 rounded-full bg-green-400 inline-block"></span> GitHub Pages</span>
+                <span class="tag tag-neutral">1 commit Jul 6</span>
+              </div>
+              <p class="text-sm text-slate-400 leading-relaxed mb-3">Interactive TypeScript quiz application with dynamic question rendering, real-time score tracking, and responsive design. Clean component architecture with type-safe patterns.</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="tag tag-neutral">TypeScript</span><span class="tag tag-neutral">Responsive</span><span class="tag tag-neutral">GitHub Pages</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="https://marziajafferi.github.io/quiz-application/" target="_blank" class="btn-primary text-xs py-1.5 px-3"><span class="iconify text-xs" data-icon="mdi:open-in-new"></span> Live Demo</a>
+              <a href="https://github.com/marziajafferi/quiz-application" target="_blank" class="btn-secondary text-xs py-1.5 px-3"><span class="iconify text-xs" data-icon="mdi:github"></span> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portfolio Website -->
+        <div class="reveal project-item card p-5 group" data-category="web" style="transition-delay:400ms">
+          <div class="flex flex-col md:flex-row md:items-start gap-4">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-sm font-semibold text-white group-hover:text-accent transition-colors">Portfolio Website</h3>
+                <span class="tag tag-amber">Web/App</span>
+                <span class="tag tag-green"><span class="w-1.5 h-1.5 rounded-full bg-accent inline-block"></span> Current</span>
+              </div>
+              <p class="text-sm text-slate-400 leading-relaxed mb-3">This portfolio — a performant, dark-themed single-page application with scroll animations, project filtering, and responsive design built with Tailwind CSS.</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="tag tag-neutral">HTML/CSS</span><span class="tag tag-neutral">Tailwind</span><span class="tag tag-neutral">JavaScript</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="https://marziajafferi.github.io/" target="_blank" class="btn-secondary text-xs py-1.5 px-3 border-accent/20 text-accent hover:bg-accent/10"><span class="iconify text-xs" data-icon="mdi:eye-outline"></span> View</a>
+              <a href="https://github.com/marziajafferi/marziadev.github.io" target="_blank" class="btn-secondary text-xs py-1.5 px-3"><span class="iconify text-xs" data-icon="mdi:github"></span> Code</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CONTACT ═══════════════ -->
+  <section id="contact" class="py-16 md:py-24 border-t border-white/[0.04]">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+        <div>
+          <div class="reveal section-label mb-4">Contact</div>
+          <h2 class="reveal text-2xl md:text-3xl font-semibold text-white tracking-tight mb-4" style="transition-delay:80ms">Let's work together.</h2>
+          <p class="reveal text-sm text-slate-400 leading-relaxed mb-8" style="transition-delay:160ms">
+            Interested in collaborating on AI/ML systems, Flutter applications, security tooling, or have an opportunity at your organization? I'd like to hear from you.
+          </p>
+          <div class="reveal space-y-4" style="transition-delay:240ms">
+            <div class="flex items-center gap-3">
+              <span class="iconify text-slate-500" data-icon="mdi:email-outline"></span>
+              <a href="mailto:marzia@example.com" class="text-sm text-slate-300 hover:text-white transition-colors">marzia@example.com</a>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="iconify text-slate-500" data-icon="mdi:github"></span>
+              <a href="https://github.com/marziajafferi" target="_blank" class="text-sm text-slate-300 hover:text-white transition-colors">github.com/marziajafferi</a>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="iconify text-slate-500" data-icon="mdi:linkedin"></span>
+              <a href="https://linkedin.com/in/marziajafferi" target="_blank" class="text-sm text-slate-300 hover:text-white transition-colors">linkedin.com/in/marziajafferi</a>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="iconify text-slate-500" data-icon="mdi:school-outline"></span>
+              <span class="text-sm text-slate-300">G.C. University, Faisalabad</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal" style="transition-delay:200ms">
+          <form id="contact-form" class="card p-6 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5 block">Name</label>
+                <input type="text" required placeholder="Full name" class="w-full bg-surface-700 border border-white/[0.06] rounded-lg px-3 py-2.5 text-sm text-white placeholder-slate-600 focus:border-accent/40 focus:outline-none transition-colors" />
+              </div>
+              <div>
+                <label class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5 block">Email</label>
+                <input type="email" required placeholder="you@company.com" class="w-full bg-surface-700 border border-white/[0.06] rounded-lg px-3 py-2.5 text-sm text-white placeholder-slate-600 focus:border-accent/40 focus:outline-none transition-colors" />
+              </div>
+            </div>
+            <div>
+              <label class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5 block">Company / Organization</label>
+              <input type="text" placeholder="Company name (optional)" class="w-full bg-surface-700 border border-white/[0.06] rounded-lg px-3 py-2.5 text-sm text-white placeholder-slate-600 focus:border-accent/40 focus:outline-none transition-colors" />
+            </div>
+            <div>
+              <label class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5 block">Message</label>
+              <textarea rows="4" required placeholder="Brief description of the opportunity or project..." class="w-full bg-surface-700 border border-white/[0.06] rounded-lg px-3 py-2.5 text-sm text-white placeholder-slate-600 focus:border-accent/40 focus:outline-none transition-colors resize-none"></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full justify-center py-3">
+              Send Message
+              <span class="iconify text-sm" data-icon="mdi:arrow-right"></span>
+            </button>
+            <div id="form-success" class="hidden text-center text-sm text-green-400 flex items-center justify-center gap-1.5">
+              <span class="iconify" data-icon="mdi:check-circle"></span>
+              Message sent. I'll respond within 24 hours.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="border-t border-white/[0.04] py-6 pb-20 md:pb-6">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <div class="w-5 h-5 rounded bg-accent/10 flex items-center justify-center">
+          <span class="text-accent text-[9px] font-bold">M</span>
+        </div>
+        <span class="text-xs text-slate-600">© 2025 Syeda Marzia Batool</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/marziajafferi" target="_blank" class="text-slate-600 hover:text-white transition-colors"><span class="iconify text-base" data-icon="mdi:github"></span></a>
+        <a href="https://linkedin.com/in/marziajafferi" target="_blank" class="text-slate-600 hover:text-white transition-colors"><span class="iconify text-base" data-icon="mdi:linkedin"></span></a>
+        <a href="#hero" class="text-xs text-slate-600 hover:text-white transition-colors">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════ JAVASCRIPT ═══════════════ -->
+  <script>
+    // Scroll reveal
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // GPA ring animation
+    const ringObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.gpa-ring').forEach(ring => {
+            const gpa = parseFloat(ring.getAttribute('data-gpa'));
+            const max = parseFloat(ring.getAttribute('data-max'));
+            const ratio = gpa / max;
+            const circle = ring.querySelector('.ring-fill');
+            const circumference = 2 * Math.PI * 30; // r=30
+            const offset = circumference * (1 - ratio);
+            circle.style.strokeDasharray = circumference;
+            setTimeout(() => { circle.style.strokeDashoffset = offset; }, 300);
+          });
+          ringObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.gpa-ring').forEach(r => ringObserver.observe(r.closest('section') || r));
+
+    // Proficiency bars
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.prof-fill').forEach(f => {
+            const w = f.getAttribute('data-width');
+            if (w) setTimeout(() => f.style.width = w + '%', 200);
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.prof-bar').forEach(b => {
+      b.querySelector('.prof-fill').style.width = '0%';
+      barObserver.observe(b);
+    });
+
+    // Project filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-accent/10', 'text-accent', 'border-accent/15');
+          b.classList.add('border-white/[0.06]', 'text-slate-500');
+        });
+        btn.classList.remove('border-white/[0.06]', 'text-slate-500');
+        btn.classList.add('bg-accent/10', 'text-accent', 'border-accent/15');
+
+        const filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.project-item').forEach(item => {
+          const cat = item.getAttribute('data-category');
+          const show = filter === 'all' || cat.includes(filter);
+          item.style.display = show ? '' : 'none';
+          if (show) {
+            item.style.opacity = '0'; item.style.transform = 'translateY(8px)';
+            setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'translateY(0)'; item.style.transition = 'all 0.3s ease'; }, 30);
+          }
+        });
+      });
+    });
+
+    // Active nav
+    const navItems = document.querySelectorAll('.nav-item');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      document.querySelectorAll('section[id]').forEach(s => {
+        if (window.scrollY >= s.offsetTop - 100) current = s.id;
+      });
+      navItems.forEach(n => {
+        n.classList.toggle('active', n.getAttribute('href') === '#' + current);
+      });
+    });
+
+    // Contact form
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<span class="iconify animate-spin" data-icon="mdi:loading"></span> Sending...';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.innerHTML = orig; btn.disabled = false;
+        document.getElementById('form-success').classList.remove('hidden');
+        e.target.reset();
+        setTimeout(() => document.getElementById('form-success').classList.add('hidden'), 5000);
+      }, 1200);
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>
